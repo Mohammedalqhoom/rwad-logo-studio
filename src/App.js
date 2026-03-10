@@ -194,6 +194,8 @@ const AdsStudio = () => {
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-cyan-600/20 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-orange-600/10 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="max-w-7xl mx-auto relative z-10">
+        
+        {/* الهيدر العلوي */}
         <header className="mb-12 text-center space-y-6 pt-6">
           <div className="flex flex-col items-center justify-center gap-4">
             <CompanyCircularLogo size="lg" />
@@ -202,15 +204,28 @@ const AdsStudio = () => {
               <span className="text-cyan-400">Teck</span>
             </h1>
           </div>
+          
           <div className="inline-flex items-center justify-center px-5 py-2 bg-cyan-500/10 text-cyan-400 rounded-full mb-2 border border-cyan-500/20 shadow-[0_0_15px_rgba(6,182,212,0.15)] backdrop-blur-md text-sm font-bold gap-2">
-            <Sparkles className="w-4 h-4 text-orange-400" /> أداة مجانية لتنسيق الشعارات لعملائنا
+            <Sparkles className="w-4 h-4 text-orange-400" />
+            أداة مجانية لتنسيق الشعارات من RWAD Technology
           </div>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">حل مشكلة تشوه الشعارات للأبد! ارفع شعارك، وسنقوم بضبطه وتوليد كافة المقاسات الرسمية لجميع منصات التواصل الاجتماعي بضغطة زر واحدة.</p>
+          
+          <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
+            حل مشكلة تشوه الشعارات للأبد! ارفع شعارك، وسنقوم بضبطه وتوليد كافة المقاسات الرسمية لجميع منصات التواصل الاجتماعي بضغطة زر واحدة.
+          </p>
         </header>
+
+        {/* قسم رفع الصورة والإعدادات */}
         <div className="bg-slate-900/60 backdrop-blur-md p-6 md:p-8 rounded-3xl border border-slate-800 shadow-2xl mb-16">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            
             <div className="col-span-1 relative h-full min-h-[220px]">
-              <input type="file" accept="image/*" onChange={handleImageUpload} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+              <input 
+                type="file" 
+                accept="image/*" 
+                onChange={handleImageUpload} 
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+              />
               <div className={`h-full border-2 border-dashed rounded-2xl p-6 text-center flex flex-col items-center justify-center transition-all duration-300 ${imageObj ? 'border-cyan-500 bg-cyan-500/5 shadow-[0_0_20px_rgba(6,182,212,0.1)]' : 'border-slate-600 hover:border-cyan-500/50 bg-slate-800/50'}`}>
                 {imageObj ? (
                   <>
@@ -227,46 +242,140 @@ const AdsStudio = () => {
                 )}
               </div>
             </div>
+
             <div className="col-span-1 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-950/50 p-6 rounded-2xl border border-slate-800/80">
               <div>
-                <label className="flex items-center gap-2 text-sm font-bold text-white mb-4"><Shapes className="w-4 h-4 text-orange-400" /> أسلوب الدمج والحواف</label>
+                <label className="flex items-center gap-2 text-sm font-bold text-white mb-4">
+                  <Shapes className="w-4 h-4 text-orange-400" />
+                  أسلوب الدمج والحواف
+                </label>
                 <div className="space-y-3">
-                  <label className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${edgeStyle === 'vignette' ? 'bg-cyan-900/30 border-cyan-500 text-cyan-300' : 'bg-slate-800/50 border-slate-700 text-slate-300 hover:bg-slate-800'}`}>
+                  <label className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${edgeStyle === 'vignette' ? 'bg-cyan-900/30 border-cyan-500 text-cyan-300 shadow-[0_0_10px_rgba(6,182,212,0.2)]' : 'bg-slate-800/50 border-slate-700 text-slate-300 hover:bg-slate-800'}`}>
                     <input type="radio" name="edgeStyle" value="vignette" checked={edgeStyle === 'vignette'} onChange={(e) => setEdgeStyle(e.target.value)} className="hidden" />
+                    <div className="w-4 h-4 rounded-full border-2 border-current flex items-center justify-center">
+                      {edgeStyle === 'vignette' && <div className="w-2 h-2 rounded-full bg-cyan-400"></div>}
+                    </div>
                     <span className="font-bold text-sm">تلاشي ذكي ✨</span>
                   </label>
-                  <label className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${edgeStyle === 'rounded' ? 'bg-cyan-900/30 border-cyan-500 text-cyan-300' : 'bg-slate-800/50 border-slate-700 text-slate-300 hover:bg-slate-800'}`}>
+
+                  <label className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${edgeStyle === 'rounded' ? 'bg-cyan-900/30 border-cyan-500 text-cyan-300 shadow-[0_0_10px_rgba(6,182,212,0.2)]' : 'bg-slate-800/50 border-slate-700 text-slate-300 hover:bg-slate-800'}`}>
                     <input type="radio" name="edgeStyle" value="rounded" checked={edgeStyle === 'rounded'} onChange={(e) => setEdgeStyle(e.target.value)} className="hidden" />
+                    <div className="w-4 h-4 rounded-full border-2 border-current flex items-center justify-center">
+                      {edgeStyle === 'rounded' && <div className="w-2 h-2 rounded-full bg-cyan-400"></div>}
+                    </div>
                     <span className="font-bold text-sm">زوايا ناعمة + إضاءة</span>
                   </label>
+
                   <div className="grid grid-cols-2 gap-2">
-                    <label className={`flex items-center justify-center gap-2 p-2 rounded-xl border cursor-pointer transition-all ${edgeStyle === 'circle' ? 'bg-cyan-900/30 border-cyan-500 text-cyan-300' : 'bg-slate-800/50 border-slate-700 text-slate-300 hover:bg-slate-800'}`}><input type="radio" name="edgeStyle" value="circle" checked={edgeStyle === 'circle'} onChange={(e) => setEdgeStyle(e.target.value)} className="hidden" /><span className="font-bold text-xs">دائري ⭕</span></label>
-                    <label className={`flex items-center justify-center gap-2 p-2 rounded-xl border cursor-pointer transition-all ${edgeStyle === 'normal' ? 'bg-cyan-900/30 border-cyan-500 text-cyan-300' : 'bg-slate-800/50 border-slate-700 text-slate-300 hover:bg-slate-800'}`}><input type="radio" name="edgeStyle" value="normal" checked={edgeStyle === 'normal'} onChange={(e) => setEdgeStyle(e.target.value)} className="hidden" /><span className="font-bold text-xs">مربع ⬛</span></label>
+                    <label className={`flex items-center justify-center gap-2 p-2 rounded-xl border cursor-pointer transition-all ${edgeStyle === 'circle' ? 'bg-cyan-900/30 border-cyan-500 text-cyan-300 shadow-[0_0_10px_rgba(6,182,212,0.2)]' : 'bg-slate-800/50 border-slate-700 text-slate-300 hover:bg-slate-800'}`}>
+                      <input type="radio" name="edgeStyle" value="circle" checked={edgeStyle === 'circle'} onChange={(e) => setEdgeStyle(e.target.value)} className="hidden" />
+                      <span className="font-bold text-xs">دائري ⭕</span>
+                    </label>
+                    <label className={`flex items-center justify-center gap-2 p-2 rounded-xl border cursor-pointer transition-all ${edgeStyle === 'normal' ? 'bg-cyan-900/30 border-cyan-500 text-cyan-300 shadow-[0_0_10px_rgba(6,182,212,0.2)]' : 'bg-slate-800/50 border-slate-700 text-slate-300 hover:bg-slate-800'}`}>
+                      <input type="radio" name="edgeStyle" value="normal" checked={edgeStyle === 'normal'} onChange={(e) => setEdgeStyle(e.target.value)} className="hidden" />
+                      <span className="font-bold text-xs">مربع ⬛</span>
+                    </label>
                   </div>
                 </div>
               </div>
+
               <div>
-                <label className="flex items-center gap-2 text-sm font-bold text-white mb-4"><Palette className="w-4 h-4 text-orange-400" /> اللون الخلفي المكمل</label>
+                <label className="flex items-center gap-2 text-sm font-bold text-white mb-4">
+                  <Palette className="w-4 h-4 text-orange-400" />
+                  اللون الخلفي المكمل
+                </label>
                 <div className="flex flex-col gap-4">
-                  <div className="flex items-center gap-4 bg-slate-800/50 p-3 rounded-xl border border-slate-700"><input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="w-12 h-12 rounded-lg cursor-pointer bg-transparent border-0 outline-none p-0" /><div className="flex-1"><p className="text-white font-bold text-sm mb-1">كود اللون</p><code className="text-cyan-400 font-mono text-sm">{bgColor}</code></div></div>
+                  <div className="flex items-center gap-4 bg-slate-800/50 p-3 rounded-xl border border-slate-700">
+                    <input 
+                      type="color" 
+                      value={bgColor}
+                      onChange={(e) => setBgColor(e.target.value)}
+                      className="w-12 h-12 rounded-lg cursor-pointer bg-transparent border-0 outline-none p-0 shadow-inner"
+                    />
+                    <div className="flex-1">
+                      <p className="text-white font-bold text-sm mb-1">كود اللون</p>
+                      <code className="text-cyan-400 font-mono text-sm">{bgColor}</code>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
         {imageObj ? (
-          <div className="mb-16"><div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-8"><h2 className="text-2xl font-black text-white flex items-center gap-3"><div className="bg-cyan-500/20 p-2 rounded-lg"><Monitor className="text-cyan-400 w-6 h-6" /></div>المقاسات الجاهزة</h2><span className="bg-slate-800 text-slate-300 px-4 py-1.5 rounded-full text-sm font-bold">6 مقاسات</span></div><div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">{SOCIAL_SIZES.map((size) => (<SizeCard key={size.id} size={size} imageObj={imageObj} bgColor={bgColor} edgeStyle={edgeStyle} />))}</div></div>
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 mb-20">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-8">
+              <h2 className="text-2xl font-black text-white flex items-center gap-3">
+                <div className="bg-cyan-500/20 p-2 rounded-lg"><Monitor className="text-cyan-400 w-6 h-6" /></div>
+                المقاسات الجاهزة للتحميل
+              </h2>
+              <span className="bg-slate-800 text-slate-300 px-4 py-1.5 rounded-full text-sm font-bold border border-slate-700">6 مقاسات</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+              {SOCIAL_SIZES.map((size) => (
+                <SizeCard key={size.id} size={size} imageObj={imageObj} bgColor={bgColor} edgeStyle={edgeStyle} />
+              ))}
+            </div>
+          </div>
         ) : (
-          <div className="text-center py-24 mb-16 bg-slate-900/30 rounded-3xl border border-slate-800/50 border-dashed"><div className="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6 opacity-40 shadow-inner"><ImageIcon className="w-10 h-10 text-slate-400" /></div><h3 className="text-xl font-bold text-slate-500">بانتظار رفع الشعار لبدء المعالجة... ✨</h3></div>
+          <div className="text-center py-24 mb-20 bg-slate-900/30 rounded-3xl border border-slate-800/50 border-dashed">
+            <div className="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6 opacity-40 shadow-inner">
+              <ImageIcon className="w-10 h-10 text-slate-400" />
+            </div>
+            <h3 className="text-xl font-bold text-slate-500">بانتظار رفع الشعار لبدء المعالجة... ✨</h3>
+          </div>
         )}
-        <div className="bg-gradient-to-b from-slate-900/80 to-slate-950 rounded-3xl border border-slate-800 p-8 shadow-2xl mb-16 relative overflow-hidden"><div className="absolute top-0 right-0 w-64 h-64 bg-cyan-600/5 rounded-full blur-[80px]"></div><div className="grid grid-cols-1 md:grid-cols-3 gap-10 relative z-10"><div><div className="flex items-center gap-3 text-orange-400 mb-4"><Info className="w-6 h-6" /><h3 className="text-xl font-bold text-white">عن الأداة</h3></div><p className="text-slate-400 text-sm leading-relaxed">تم تطوير هذه الأداة المجانية كهدية من فريق <span className="text-cyan-400 font-bold">RWAD Technology</span> لمساعدة أصحاب المشاريع والمصممين في تجهيز شعاراتهم بجميع المقاسات الرسمية المطلوبة لمنصات التواصل الاجتماعي، مع الحفاظ على دقتها واحترافيتها العالية بضغطة زر وبدون الحاجة لبرامج تصميم معقدة.</p></div><div><div className="flex items-center gap-3 text-cyan-400 mb-4"><Briefcase className="w-6 h-6" /><h3 className="text-xl font-bold text-white">من نحن؟</h3></div><p className="text-slate-400 text-sm leading-relaxed">نحن <strong className="text-white">RWAD Technology</strong>، شركة رائدة في تقديم الحلول البرمجية والتقنية المتكاملة. نهدف إلى مساعدة الشركات والمؤسسات على التحول الرقمي والنمو السريع من خلال أحدث التقنيات وأفضل الممارسات البرمجية العالمية.</p></div><div><div className="flex items-center gap-3 text-emerald-400 mb-4"><Code2 className="w-6 h-6" /><h3 className="text-xl font-bold text-white">أبرز خدماتنا</h3></div><ul className="space-y-3"><li className="flex items-center gap-2.5 text-sm text-slate-300"><Store className="w-4 h-4 text-cyan-500" /> برمجة وتصميم المتاجر الإلكترونية.</li><li className="flex items-center gap-2.5 text-sm text-slate-300"><Smartphone className="w-4 h-4 text-cyan-500" /> تطوير تطبيقات الهواتف الذكية.</li><li className="flex items-center gap-2.5 text-sm text-slate-300"><LayoutDashboard className="w-4 h-4 text-cyan-500" /> بناء الأنظمة الإدارية والمحاسبية.</li><li className="flex items-center gap-2.5 text-sm text-slate-300"><Sparkles className="w-4 h-4 text-cyan-500" /> حلول الذكاء الاصطناعي والاستشارات.</li></ul></div></div><div className="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6"><div><h4 className="text-white font-bold mb-1">هل لديك مشروع تقني تود تنفيذه؟</h4><p className="text-slate-400 text-sm">دعنا نحول فكرتك إلى واقع ملموس.</p></div><a href="https://wa.me/967779631649" target="_blank" rel="noreferrer" className="px-6 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white rounded-full font-bold flex items-center gap-2 transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:-translate-y-1"><WhatsAppIcon className="w-5 h-5" /><span className="mr-1">تواصل معنا الآن عبر واتساب</span></a></div></div>
-        <footer className="mt-8 pt-8 pb-12 border-t border-slate-800/80 relative text-center">
-          <div className="flex flex-col items-center justify-center gap-6">
+
+        <div className="bg-gradient-to-b from-slate-900/80 to-slate-950 rounded-3xl border border-slate-800 p-8 shadow-2xl mb-16 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-600/5 rounded-full blur-[80px]"></div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 relative z-10">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 text-orange-400 mb-4 border-b border-orange-400/20 pb-2">
+                <Info className="w-6 h-6" />
+                <h3 className="text-xl font-bold text-white">عن الأداة</h3>
+              </div>
+              <p className="text-slate-400 text-sm leading-relaxed">تم تطوير هذه الأداة المجانية كهدية من فريق <span className="text-cyan-400 font-bold">RWAD Technology</span> لمساعدة أصحاب المشاريع والمصممين في تجهيز شعاراتهم بجميع المقاسات الرسمية لمنصات التواصل الاجتماعي، مع ضمان الدقة والاحترافية العالية بضغطة زر وبدون الحاجة لبرامج تصميم معقدة.</p>
+            </div>
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 text-cyan-400 mb-4 border-b border-cyan-400/20 pb-2">
+                <Briefcase className="w-6 h-6" />
+                <h3 className="text-xl font-bold text-white">من نحن؟</h3>
+              </div>
+              <p className="text-slate-400 text-sm leading-relaxed">نحن <strong className="text-white">RWAD Technology</strong>، شركة رائدة في تقديم الحلول البرمجية والتقنية المتكاملة. نهدف إلى مساعدة الشركات والمؤسسات على التحول الرقمي والنمو السريع من خلال أحدث التقنيات وأفضل الممارسات البرمجية العالمية.</p>
+            </div>
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 text-emerald-400 mb-4 border-b border-emerald-400/20 pb-2">
+                <Code2 className="w-6 h-6" />
+                <h3 className="text-xl font-bold text-white">أبرز خدماتنا</h3>
+              </div>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-2.5 text-sm text-slate-300"><Store className="w-4 h-4 text-cyan-500 mt-0.5" /> <span>برمجة وتصميم المتاجر الإلكترونية (سلة، زد، برمجة خاصة).</span></li>
+                <li className="flex items-start gap-2.5 text-sm text-slate-300"><Smartphone className="w-4 h-4 text-cyan-500 mt-0.5" /> <span>تطوير تطبيقات الهواتف الذكية (Android & iOS).</span></li>
+                <li className="flex items-start gap-2.5 text-sm text-slate-300"><LayoutDashboard className="w-4 h-4 text-cyan-500 mt-0.5" /> <span>بناء الأنظمة الإدارية والمحاسبية وربط الـ API.</span></li>
+                <li className="flex items-start gap-2.5 text-sm text-slate-300"><Sparkles className="w-4 h-4 text-cyan-500 mt-0.5" /> <span>حلول الذكاء الاصطناعي والاستشارات التقنية.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div className="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="text-center sm:text-right">
+              <h4 className="text-white font-bold mb-1 text-lg">هل لديك رؤية تقنية تود تنفيذها؟</h4>
+              <p className="text-slate-400 text-sm">تواصل مع خبراء RWAD Technology الآن وحوّل فكرتك إلى واقع رقمي.</p>
+            </div>
+            <a href="https://wa.me/967779631649" target="_blank" rel="noreferrer" className="px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white rounded-full font-bold flex items-center gap-2 transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:-translate-y-1">
+              <WhatsAppIcon className="w-6 h-6" />
+              <span>تواصل معنا عبر واتساب</span>
+            </a>
+          </div>
+        </div>
+
+        <footer className="mt-12 pt-10 pb-16 border-t border-slate-800/80 relative text-center">
+          <div className="flex flex-col items-center justify-center gap-8">
             <div className="flex items-center gap-4">
-              <a href="https://wa.me/967779631649" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-emerald-500 hover:text-white transition-all shadow-lg hover:-translate-y-1"><WhatsAppIcon className="w-6 h-6" /></a>
-              <a href="https://www.facebook.com/profile.php?id=61588380693397" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white transition-all shadow-lg hover:-translate-y-1"><Facebook className="w-6 h-6" /></a>
-              <a href="mailto:rwd.technology@gmail.com" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-orange-500 hover:text-white transition-all shadow-lg hover:-translate-y-1"><Mail className="w-6 h-6" /></a>
-              <a href="https://rwad-technology.com" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-cyan-500 hover:text-white transition-all shadow-lg hover:-translate-y-1"><Globe className="w-6 h-6" /></a>
+              <a href="https://wa.me/967779631649" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-emerald-500 hover:text-white transition-all shadow-lg hover:-translate-y-1" title="واتساب"><WhatsAppIcon className="w-6 h-6" /></a>
+              <a href="https://www.facebook.com/profile.php?id=61588380693397" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white transition-all shadow-lg hover:-translate-y-1" title="فيسبوك"><Facebook className="w-6 h-6" /></a>
+              <a href="mailto:rwd.technology@gmail.com" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-orange-500 hover:text-white transition-all shadow-lg hover:-translate-y-1" title="إيميل"><Mail className="w-6 h-6" /></a>
+              <a href="https://rwad-technology.com" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-cyan-500 hover:text-white transition-all shadow-lg hover:-translate-y-1" title="موقعنا"><Globe className="w-6 h-6" /></a>
             </div>
             <p className="text-slate-300 flex items-center justify-center gap-2 text-sm md:text-base font-medium mt-2">تم التصميم والتطوير بكل <Heart className="w-4 h-4 text-red-500 fill-red-500 animate-pulse" /> بواسطة <span className="text-cyan-400 font-bold tracking-wide">RWAD Technology</span></p>
             <p className="text-slate-600 text-sm font-mono mt-4" dir="ltr">&copy; {new Date().getFullYear()} RWAD Technology. All rights reserved.</p>
